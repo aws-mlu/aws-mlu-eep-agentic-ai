@@ -1,5 +1,4 @@
 from strands import Agent,tool
-from strands_tools import think
 MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 
 # Quality assurance agent prompt
