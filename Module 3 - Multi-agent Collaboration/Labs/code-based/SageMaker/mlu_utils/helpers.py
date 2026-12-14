@@ -3,7 +3,7 @@ from botocore.exceptions import ClientError
 import random
 import string
 import time
-from strands import Agent, tool
+from strands import tool
 
 # Common inference parameters for Converse API
 converse_inference_params = {
