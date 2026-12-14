@@ -592,6 +592,7 @@ class TraceViewer:
                             if isinstance(content[0], dict) and "text" in content[0]:
                                 return content[0]["text"]
                 except Exception:
+                    # Best-effort parse only; if literal_eval fails, keep the original string.
                     pass
             return text
         except Exception as exc:
