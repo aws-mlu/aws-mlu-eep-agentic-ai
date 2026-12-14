@@ -1,5 +1,4 @@
 from strands import Agent, tool
-import re
 
 MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 
