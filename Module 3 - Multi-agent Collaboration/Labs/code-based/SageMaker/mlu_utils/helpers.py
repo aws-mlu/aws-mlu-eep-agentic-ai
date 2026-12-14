@@ -74,6 +74,7 @@ def call_agent_with_backoff(agent, query, max_retries=5):
                 time.sleep(wait_time)
             else:
                 raise e
+    raise RuntimeError("Failed to call agent: no attempts were made.")
 
 import wikipedia
 
