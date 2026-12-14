@@ -1,0 +1,13 @@
+
+# ============================================================
+# Challenge Solution
+# ============================================================
+
+query_1 = 'Suggest a pair of shoes priced under $60 that has 5 star rating'
+query_2 = 'How many shoes are there under $50?'
+query_3 = 'How many shoes have a perfect 5 star rating'
+query_4 = 'Check whether all ASINs in the database are unique'
+
+print("="*50)
+response = search_agent(query_1)
+display_agent_response(response, show_metrics=True)

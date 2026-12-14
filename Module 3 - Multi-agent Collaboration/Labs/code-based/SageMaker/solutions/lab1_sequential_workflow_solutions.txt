@@ -1,0 +1,50 @@
+# Sequential Workflow Pattern Implementation
+# Agents follow a predefined sequence with explicit state management
+
+from mlu_utils.lab1_utils.agents import (
+    document_processing_agent,
+    verification_agent,
+    fraud_detection_agent,
+    search_agent,
+    quality_assurance_agent
+)
+from mlu_utils.lab1_utils.agents.document_processing_agent import mcp_client
+
+# Sequential workflow processing
+def process_invoice_workflow(invoice_directory):
+    """Sequential workflow for invoice processing with explicit state management."""
+    
+    print("➡️ SEQUENTIAL WORKFLOW PATTERN")
+    print("=" * 80)
+    
+    # Step 1: Document Processing
+    print("📄 Step 1: Document Processing")
+    with mcp_client:
+        doc_results = viewer.run(document_processing_agent, f"Extract text from invoices in {invoice_directory}")
+    
+    # Step 2: Verification
+    print("\n✅ Step 2: Verification")
+    verification_results = viewer.run(verification_agent, f"Verify compliance for: {doc_results}")
+    
+    # Step 3: Fraud Detection
+    print("\n🚨 Step 3: Fraud Detection")
+    fraud_results = viewer.run(fraud_detection_agent, f"Check for fraud in: {verification_results, doc_results}")
+
+    # Step 4: Search
+    print("\n🔍 Step 4: Search")
+    search_results = viewer.run(search_agent, f"Search for specific items in: {doc_results}")
+    
+    # Step 5: Quality Assurance
+    print("\n🎯 Step 5: Quality Assurance")
+    print("\n📊 Workflow Results:")
+    print("-" * 80)
+    qa_results = viewer.run(quality_assurance_agent, f"Review all results: Document Processing: {doc_results}, Verification: {verification_results}, Fraud: {fraud_results}, Search: {search_results}")
+    
+    
+    return {
+        "document_processing": doc_results,
+        "verification": verification_results,
+        "fraud_detection": fraud_results,
+        "search": search_results,
+        "quality_assurance": qa_results
+    }

@@ -1,0 +1,111 @@
+# ============================================================
+# Create and Start MCP Server
+# ============================================================
+
+import threading
+from mcp.server import FastMCP
+import time
+from strands import tool, Agent
+from strands.models import BedrockModel
+
+MODEL_ID = "us.anthropic.claude-sonnet-4-6"
+
+print("🚀 Creating MCP Server")
+print("="*50 + "")
+
+mcp_server = FastMCP("Shopping Assistant Tools Server")
+
+@mcp_server.tool(description="Get current weather and forecast for any city worldwide")
+def mcp_get_weather(city: str, forecast_days: int = 3) -> str:
+    """
+    Get current weather and forecast via MCP.
+
+    Args:
+        city: City name
+        forecast_days: Number of forecast days (1-7, default: 3)
+
+    Returns:
+        Current weather conditions and multi-day forecast
+    """
+    return get_weather(city, forecast_days)
+
+@mcp_server.tool(description="Search Wikipedia for information on any topic")
+def mcp_search_wikipedia(query: str, sentences: int = 3) -> str:
+    """
+    Search Wikipedia for information about any topic.
+
+    Args:
+        query: Topic to search for
+        sentences: Number of sentences to return (default: 3, max: 10)
+
+    Returns:
+        Wikipedia summary with a link to the full article
+    """
+    return search_wikipedia(query, sentences)
+
+# Start MCP server in background thread
+def run_mcp_server():
+    """Run the MCP server (blocking call)."""
+    mcp_server.run(transport="sse")
+
+server_thread = threading.Thread(target=run_mcp_server, daemon=True)
+server_thread.start()
+
+# Wait for server to initialize
+time.sleep(3)
+
+print("✅ MCP Server Started!")
+print("📡 Server Configuration:")
+print("   • Endpoint: http://localhost:8000/sse")
+print("   • Transport: Server-Sent Events (SSE)")
+print("🛠️ Available Tools:")
+print("   • mcp_get_weather - Get weather and forecast for any city")
+print("   • mcp_search_wikipedia - Search Wikipedia")
+
+# ============================================================
+# Connect Agent to MCP Server
+# ============================================================
+
+from mcp.client.sse import sse_client
+from strands.tools.mcp import MCPClient
+
+print("🔌 Connecting to MCP Server")
+print("="*50 + "")
+
+# Create MCP client - DO NOT use 'with' statement here
+mcp_client = MCPClient(lambda: sse_client("http://localhost:8000/sse"))
+
+# List tools by temporarily using the client in a context manager
+with mcp_client:
+    available_tools = mcp_client.list_tools_sync()
+
+    print("📋 Tools Discovered from MCP Server:")
+    print("-" * 40)
+    for tool in available_tools:
+        tool_name = tool.name if hasattr(tool, 'name') else str(tool)
+        print(f"   ✓ {tool_name}")
+
+# Create a NEW MCP client instance for the agent (without context manager)
+mcp_client_for_agent = MCPClient(lambda: sse_client("http://localhost:8000/sse"))
+
+# Pass the MCP client directly to the Agent - the Agent will manage the lifecycle
+mcp_agent = Agent(
+    model=BedrockModel(model_id=MODEL_ID),
+    tools=[mcp_client_for_agent],
+    system_prompt="""You are an assistant with access to tools via MCP server.
+
+    Available tools:
+    - mcp_get_weather: Get weather for any city
+    - mcp_search_wikipedia: Search Wikipedia for information
+
+    Use these tools to answer user questions about weather and general knowledge."""
+)
+
+print("✅ MCP Agent Created!")
+
+# Execute query - the Agent handles the MCP client session internally
+query = "Do I need to pack an umbrella for my 3-day trip to Paris starting tomorrow?"
+
+print(f"📝 Query: {query}")
+response = mcp_agent(query)
+display_agent_response(response, show_metrics=True)

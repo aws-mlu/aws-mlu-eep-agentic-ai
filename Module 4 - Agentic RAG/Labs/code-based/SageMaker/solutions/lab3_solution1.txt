@@ -1,0 +1,11 @@
+
+# ============================================================
+# Challenge Solution
+# ============================================================
+
+# Query on visual features which may not be listed in the description
+query = 'How many blue shoes do you have in the database?' 
+
+print("="*50)
+response = search_agent(query)
+display_agent_response(response, show_metrics=True)

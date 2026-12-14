@@ -1,0 +1,38 @@
+# Agents as Tools Pattern Implementation
+# This pattern uses a central orchestrator that calls specialized agents as tools
+
+from mlu_utils.lab1_utils.agents.document_processing_agent import *
+from mlu_utils.lab1_utils.agents.search_agent import *
+from mlu_utils.lab1_utils.agents.fraud_detection_agent import *
+from mlu_utils.lab1_utils.agents.verification_agent import *
+from mlu_utils.lab1_utils.agents.quality_assurance_agent import *
+
+# Define the orchestrator system prompt for invoice processing
+INVOICE_ORCHESTRATOR_PROMPT = """You are an invoice processing orchestrator that routes tasks to specialized agents:
+
+- For extracting text/data from invoice images → Use document_processing_agent
+- For verifying Tax IDs, product specificity, and compliance → Use verification_agent  
+- For finding specific products or line items → Use search_agent
+- For checking work quality and catching errors → Use quality_assurance_agent
+- For detecting fraud patterns and suspicious amounts → Use fraud_detection_agent
+
+Always select the most appropriate agent based on the invoice processing task needed.
+Process invoices systematically: extract → verify → search (if needed) → detect fraud → quality check.
+PERFORM ALL FUNCTIONS listed above. ALWAYS pass the EXTRACTED INVOICE TEXT to all the other tools."""
+
+# Create orchestrator with all specialized agents as tools
+invoice_orchestrator = Agent(
+    system_prompt=INVOICE_ORCHESTRATOR_PROMPT,
+    tools=[
+        document_processing_agent_tool, search_agent_tool, fraud_detection_agent_tool, verification_agent_tool, quality_assurance_agent_tool
+    ],
+    callback_handler=None,
+    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+)
+
+print("🤖 AGENTS AS TOOLS PATTERN")
+print("=" * 80)
+print("✅ Orchestrator created with specialized agents as tools:")
+for tool_name in invoice_orchestrator.tool_registry.registry.keys():
+    print(f"  • {tool_name}")
+print()

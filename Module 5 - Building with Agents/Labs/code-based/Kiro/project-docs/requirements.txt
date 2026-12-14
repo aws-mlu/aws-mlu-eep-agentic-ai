@@ -1,0 +1,10 @@
+
+faiss-cpu
+sentence-transformers
+boto3
+strands-agents
+strands-agents-tools
+python-dotenv
+pytest
+pytest-cov
+
