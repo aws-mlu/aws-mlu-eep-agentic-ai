@@ -52,7 +52,6 @@ except Exception:  # pragma: no cover
 
 # Legacy-tolerant attribute lookups: (preferred_key, *fallback_keys)
 _PROMPT_KEYS = ("gen_ai.user.message", "gen_ai.prompt")
-_ASSISTANT_KEYS = ("gen_ai.assistant.message",)
 _RESPONSE_KEYS = ("gen_ai.choice", "gen_ai.choice.message", "gen_ai.completion")
 _TOOL_RESULT_KEYS = ("gen_ai.choice.tool.result", "gen_ai.choice")
 _TOOL_NAME_KEYS = ("gen_ai.tool.name", "tool.name")
