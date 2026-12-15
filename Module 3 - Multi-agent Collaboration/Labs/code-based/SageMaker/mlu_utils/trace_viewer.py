@@ -41,11 +41,11 @@ from datetime import datetime, timezone
 # logic can be imported and unit-tested outside a notebook (where strands and
 # ipywidgets may be unavailable).
 try:  # pragma: no cover - exercised only inside a notebook
-    from IPython.display import display, JSON  # noqa: F401
+    from IPython.display import display
     from ipywidgets import Output, VBox, HTML, Accordion, Box, Layout
     _WIDGETS_AVAILABLE = True
 except Exception:  # pragma: no cover
-    display = JSON = None
+    display = None
     Output = VBox = HTML = Accordion = Box = Layout = None
     _WIDGETS_AVAILABLE = False
 
