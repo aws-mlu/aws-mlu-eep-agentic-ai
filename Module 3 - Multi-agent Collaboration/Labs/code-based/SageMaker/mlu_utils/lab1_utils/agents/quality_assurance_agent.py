@@ -1,5 +1,6 @@
 from strands import Agent,tool
-MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+from strands_tools import think
+MODEL_ID = "us.amazon.nova-pro-v1:0"
 
 # Quality assurance agent prompt
 quality_assurance_prompt = """You are a quality assurance critic that reviews and validates the work of other agents.

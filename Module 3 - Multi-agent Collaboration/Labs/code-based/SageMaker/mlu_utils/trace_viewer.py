@@ -41,17 +41,18 @@ from datetime import datetime, timezone
 # logic can be imported and unit-tested outside a notebook (where strands and
 # ipywidgets may be unavailable).
 try:  # pragma: no cover - exercised only inside a notebook
-    from IPython.display import display  # noqa: F401
-    from ipywidgets import Output, VBox, HTML, Box, Layout
+    from IPython.display import display, JSON  # noqa: F401
+    from ipywidgets import Output, VBox, HTML, Accordion, Box, Layout
     _WIDGETS_AVAILABLE = True
 except Exception:  # pragma: no cover
-    display = None
-    Output = VBox = HTML = Box = Layout = None
+    display = JSON = None
+    Output = VBox = HTML = Accordion = Box = Layout = None
     _WIDGETS_AVAILABLE = False
 
 
 # Legacy-tolerant attribute lookups: (preferred_key, *fallback_keys)
 _PROMPT_KEYS = ("gen_ai.user.message", "gen_ai.prompt")
+_ASSISTANT_KEYS = ("gen_ai.assistant.message",)
 _RESPONSE_KEYS = ("gen_ai.choice", "gen_ai.choice.message", "gen_ai.completion")
 _TOOL_RESULT_KEYS = ("gen_ai.choice.tool.result", "gen_ai.choice")
 _TOOL_NAME_KEYS = ("gen_ai.tool.name", "tool.name")
@@ -592,7 +593,6 @@ class TraceViewer:
                             if isinstance(content[0], dict) and "text" in content[0]:
                                 return content[0]["text"]
                 except Exception:
-                    # Best-effort parse only; if literal_eval fails, keep the original string.
                     pass
             return text
         except Exception as exc:

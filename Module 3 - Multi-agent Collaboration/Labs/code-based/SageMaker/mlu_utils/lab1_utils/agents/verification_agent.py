@@ -2,9 +2,10 @@ from strands import Agent, tool
 from strands_tools import calculator
 import re
 from typing import Any
-from strands.hooks import HookProvider, HookRegistry, BeforeToolCallEvent
+from strands.hooks import HookProvider, HookRegistry
+from strands.experimental.hooks import BeforeToolInvocationEvent
 
-MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+MODEL_ID = "us.amazon.nova-pro-v1:0"
 
 # Verification agent prompt
 verification_prompt = """You are a verification specialist that validates invoice data for compliance.
@@ -43,9 +44,9 @@ class ConstantToolArguments(HookProvider):
         self._tools_to_fix = fixed_tool_arguments
 
     def register_hooks(self, registry: HookRegistry, **kwargs: Any) -> None:
-        registry.add_callback(BeforeToolCallEvent, self._fix_tool_arguments)
+        registry.add_callback(BeforeToolInvocationEvent, self._fix_tool_arguments)
 
-    def _fix_tool_arguments(self, event: BeforeToolCallEvent):
+    def _fix_tool_arguments(self, event: BeforeToolInvocationEvent):
         # Override tool parameters with fixed values when the tool is called
         if parameters_to_fix := self._tools_to_fix.get(event.tool_use["name"]):
             tool_input: dict[str, Any] = event.tool_use["input"]
@@ -82,11 +83,26 @@ fix_parameters = ConstantToolArguments({
     }
 })
 
-# standalone agent
+# Swarm doesn't support hook callbacks yet — wrap calculator with fixed precision instead
+@tool
+def precise_calculator(expression: str) -> str:
+    """
+    Evaluates a mathematical expression with 4-decimal precision for monetary calculations.
+
+    Args:
+        expression (str): The mathematical expression to evaluate
+
+    Returns:
+        str: The result of the expression
+    """
+    from strands_tools import calculator as _calc
+    # Delegate to the underlying calculator tool with fixed precision
+    return _calc(expression=expression, precision=4)
+
+# standalone agent (no hooks — compatible with Swarm pattern)
 verification_agent = Agent(
     name= "Verification Agent",
-    tools=[verify_tax_id_format, calculator],
-    hooks = [fix_parameters],
+    tools=[verify_tax_id_format, precise_calculator],
     system_prompt=verification_prompt,
     model=MODEL_ID,
     callback_handler=None,

@@ -1,5 +1,6 @@
 from strands import Agent, tool
-MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+import re
+MODEL_ID = "us.amazon.nova-pro-v1:0"
 
 # Fraud detection agent prompt
 fraud_detection_prompt = """You are a fraud detection specialist that identifies suspicious patterns in invoices.

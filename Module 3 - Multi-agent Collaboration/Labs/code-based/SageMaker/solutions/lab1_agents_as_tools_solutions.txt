@@ -27,7 +27,7 @@ invoice_orchestrator = Agent(
         document_processing_agent_tool, search_agent_tool, fraud_detection_agent_tool, verification_agent_tool, quality_assurance_agent_tool
     ],
     callback_handler=None,
-    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    model="us.amazon.nova-pro-v1:0"
 )
 
 print("🤖 AGENTS AS TOOLS PATTERN")

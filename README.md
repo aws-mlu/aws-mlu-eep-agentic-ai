@@ -93,7 +93,7 @@ We recommend reviewing these materials before the first session. The labs includ
 - For code-free labs: access to Amazon Quick
 - Basic familiarity with AI/ML concepts is helpful but not required for Module 1
 
-**Note**: The Jupyter notebooks will run anywhere you have Jupyter correctly configured, however the notebooks in this repo are tested to run on Amazon SageMaker using the `Python 3 (ipykernel)` kernel and `SageMaker Studio Image Distribution 4.3.0`.
+**Note**: The Jupyter notebooks will run anywhere you have Jupyter correctly configured, however the notebooks in this repo are tested to run on Amazon SageMaker using the `Python 3 (ipykernel)` kernel and `SageMaker Studio Image Distribution 4.6.1`.
 
 ## Key Technologies
 

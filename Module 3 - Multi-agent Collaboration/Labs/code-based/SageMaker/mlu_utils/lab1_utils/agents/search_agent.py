@@ -1,6 +1,7 @@
 from strands import Agent, tool
+import re
 
-MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+MODEL_ID = "us.amazon.nova-pro-v1:0"
 
 @tool
 def simple_search(text: str, search_term: str) -> str:

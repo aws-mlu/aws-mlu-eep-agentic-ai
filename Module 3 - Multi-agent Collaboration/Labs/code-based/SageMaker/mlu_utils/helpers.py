@@ -1,9 +1,10 @@
 import boto3
 from botocore.exceptions import ClientError
+import json
 import random
 import string
 import time
-from strands import tool
+from strands import Agent, tool
 
 # Common inference parameters for Converse API
 converse_inference_params = {
@@ -73,7 +74,6 @@ def call_agent_with_backoff(agent, query, max_retries=5):
                 time.sleep(wait_time)
             else:
                 raise e
-    raise RuntimeError("Failed to call agent: no attempts were made.")
 
 import wikipedia
 
