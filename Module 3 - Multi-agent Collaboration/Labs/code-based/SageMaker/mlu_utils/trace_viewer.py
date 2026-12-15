@@ -42,11 +42,11 @@ from datetime import datetime, timezone
 # ipywidgets may be unavailable).
 try:  # pragma: no cover - exercised only inside a notebook
     from IPython.display import display
-    from ipywidgets import Output, VBox, HTML, Accordion, Box, Layout
+    from ipywidgets import Output, VBox, HTML, Box, Layout
     _WIDGETS_AVAILABLE = True
 except Exception:  # pragma: no cover
     display = None
-    Output = VBox = HTML = Accordion = Box = Layout = None
+    Output = VBox = HTML = Box = Layout = None
     _WIDGETS_AVAILABLE = False
 
 
