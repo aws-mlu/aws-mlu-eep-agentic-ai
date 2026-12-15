@@ -64,16 +64,24 @@ def validate_models_access(model_ids):
     return [model_id for model_id in model_ids if not validate_model_access(model_id)]
 
 def call_agent_with_backoff(agent, query, max_retries=5):
+    last_exception = None
     for attempt in range(max_retries):
         try:
             return agent(query)
         except Exception as e:
-            if "Too many connections" in str(e) and attempt < max_retries - 1:
-                wait_time = (3 ** attempt) + random.uniform(0, 1)
-                print(f"Rate limited, waiting {wait_time:.1f}s...")
-                time.sleep(wait_time)
+            if "Too many connections" in str(e):
+                last_exception = e
+                if attempt < max_retries - 1:
+                    wait_time = (3 ** attempt) + random.uniform(0, 1)
+                    print(f"Rate limited, waiting {wait_time:.1f}s...")
+                    time.sleep(wait_time)
+                else:
+                    break
             else:
                 raise e
+    if last_exception is not None:
+        raise last_exception
+    raise RuntimeError("call_agent_with_backoff failed without a captured exception")
 
 import wikipedia
 
