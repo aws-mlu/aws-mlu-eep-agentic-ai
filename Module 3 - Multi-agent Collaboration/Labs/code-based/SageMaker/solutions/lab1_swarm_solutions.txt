@@ -1,0 +1,28 @@
+# Swarm Pattern Implementation
+# Multiple agents work independently and can hand off tasks to each other dynamically
+
+from strands.multiagent import Swarm
+from mlu_utils.lab1_utils.agents.document_processing_agent import mcp_client
+
+from mlu_utils.lab1_utils.agents import (
+    document_processing_agent,
+    verification_agent, 
+    search_agent,
+    fraud_detection_agent,
+    quality_assurance_agent
+)
+
+# Create a swarm with our invoice processing agents
+# Start with document processing, agents can hand off to each other
+invoice_swarm = Swarm(
+    [document_processing_agent, verification_agent, search_agent, fraud_detection_agent, quality_assurance_agent],
+    max_handoffs=30,
+    max_iterations=30
+)
+
+print("🐝 SWARM PATTERN")
+print("=" * 80)
+print("✅ Swarm created with 5 agents - no central orchestrator!")
+print("📋 Agents can hand off tasks to each other dynamically")
+print()
+

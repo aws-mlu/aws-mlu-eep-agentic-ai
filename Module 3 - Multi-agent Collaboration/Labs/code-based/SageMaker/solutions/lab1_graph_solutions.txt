@@ -1,0 +1,42 @@
+from strands.multiagent import GraphBuilder
+
+from mlu_utils.lab1_utils.agents import (
+    document_processing_agent,
+    verification_agent,
+    fraud_detection_agent, 
+    search_agent,
+    quality_assurance_agent
+)
+
+# Build the graph
+builder = GraphBuilder()
+
+# Add nodes 
+builder.add_node(document_processing_agent, "document_processor")
+builder.add_node(verification_agent, "verification")
+builder.add_node(fraud_detection_agent, "fraud_detection")
+builder.add_node(search_agent, "search")
+builder.add_node(quality_assurance_agent, "qa")
+
+
+
+# Define main flow 
+builder.add_edge("document_processor", "search")
+builder.add_edge("document_processor", "verification")
+builder.add_edge("document_processor", "fraud_detection")
+builder.add_edge("verification", "qa")
+builder.add_edge("document_processor", "qa")
+builder.add_edge("fraud_detection", "qa")
+builder.add_edge("search", "qa")
+
+# Set entry points
+builder.set_entry_point("document_processor")
+
+# Build the graph
+invoice_graph = builder.build()
+
+
+print("🗺️ GRAPH PATTERN")
+print("=" * 80)
+print("✅ Graph created with QA feedback loops")
+print()
