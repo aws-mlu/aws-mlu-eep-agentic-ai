@@ -1,3 +1,4 @@
-strands-agents==1.2.0
-strands-agents-tools==0.2.3
-langchain-aws==0.2.19
+strands-agents>=1.70.0
+strands-agents-tools>=0.9.0
+ipywidgets>=8.1.9
+pandas>=3.1.2

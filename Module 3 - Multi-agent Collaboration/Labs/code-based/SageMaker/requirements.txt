@@ -1,6 +1,6 @@
 # Core Strands packages
 strands-agents>=1.0.0
-strands-agents-tools==0.2.3
+strands-agents-tools>=0.9.0
 strands-agents[a2a]
 bedrock-agentcore[strands-agents]
 
@@ -8,20 +8,16 @@ bedrock-agentcore[strands-agents]
 mcp
 
 # Document processing
-pypdfium2==4.30.0
+pypdfium2>=4.30.0
 
 # Vector search and embeddings
-faiss-cpu==1.11.0.post1
+faiss-cpu>=1.11.0.post1
 opensearch-py
 
-# LangChain ecosystem
-langchain==0.3.25
-langchain-community==0.3.23
-langchain-aws==0.2.19
 
 # AWS Bedrock AgentCore
-bedrock-agentcore<=0.1.5
-bedrock-agentcore-starter-toolkit==0.1.14
+bedrock-agentcore>=0.1.5
+bedrock-agentcore-starter-toolkit>=0.1.14
 
 # Jupyter widgets for interactive demos
 ipywidgets
@@ -33,6 +29,7 @@ numpy
 
 # Utilities
 wikipedia
+pandas
 # boto3 # Removing to avoid incompatibilities between boto3 and botocore
 uv
 

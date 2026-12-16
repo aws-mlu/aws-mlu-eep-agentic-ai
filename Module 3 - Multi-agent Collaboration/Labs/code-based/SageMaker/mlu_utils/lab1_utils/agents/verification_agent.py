@@ -1,5 +1,5 @@
 from strands import Agent, tool
-from strands_tools import calculator
+from mlu_utils.tools import calculator  # local replacement; strands_tools.calculator was removed in v0.9.0
 import re
 from typing import Any
 from strands.hooks import HookProvider, HookRegistry
@@ -95,9 +95,8 @@ def precise_calculator(expression: str) -> str:
     Returns:
         str: The result of the expression
     """
-    from strands_tools import calculator as _calc
     # Delegate to the underlying calculator tool with fixed precision
-    return _calc(expression=expression, precision=4)
+    return calculator(expression=expression, precision=4)
 
 # standalone agent (no hooks — compatible with Swarm pattern)
 verification_agent = Agent(

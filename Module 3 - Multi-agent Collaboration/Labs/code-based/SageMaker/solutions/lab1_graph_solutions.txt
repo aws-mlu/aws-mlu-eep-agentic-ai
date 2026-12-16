@@ -32,6 +32,10 @@ builder.add_edge("search", "qa")
 # Set entry points
 builder.set_entry_point("document_processor")
 
+# Set execution limits so a run can't go on forever
+builder.set_max_node_executions(10)   # 5 agents; leaves room for QA to run more than once
+builder.set_execution_timeout(600)    # stop the whole graph after 10 minutes
+
 # Build the graph
 invoice_graph = builder.build()
 
