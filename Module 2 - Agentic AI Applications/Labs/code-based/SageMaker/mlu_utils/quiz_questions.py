@@ -30,12 +30,12 @@ lab1b_question1 = {
     }
 
 lab1b_question2 = {
-        "question": "how do langchain agents know that a function is a tool definition ?",
+        "question": "In this lab, what does the Strands agent do for you that the ToolCallingLLM code had to do manually?",
         "options": [
-            "Using @tooluse annotation",
-            "Using @tool annotation",
-            "Using tool registry",
-            "Functions are not required for tools",
+            "Choose which Amazon Bedrock model to use",
+            "Run the tool-use loop: call the requested tool and send its result back to the model",
+            "Fetch weather data without any tool",
+            "Store the conversation in a database",
         ],
         "correctIndex": 1,
     }

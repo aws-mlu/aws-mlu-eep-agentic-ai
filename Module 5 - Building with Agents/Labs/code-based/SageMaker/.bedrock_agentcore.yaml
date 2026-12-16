@@ -1,0 +1,63 @@
+default_agent: mlu_hello_agent
+agents:
+  mlu_hello_agent:
+    name: mlu_hello_agent
+    language: python
+    node_version: null
+    entrypoint: /Users/jcsantos/Documents/MLU/EEP-2026/GITHUB_WORKBENCH/aws-mlu-eep-agentic-ai/Module
+      5 - Building with Agents/Labs/code-based/SageMaker/agent_app/main.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: finch
+    source_path: null
+    aws:
+      execution_role: arn:aws:iam::757420736997:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-633268ee6c
+      execution_role_auto_create: false
+      account: '757420736997'
+      region: us-west-2
+      ecr_repository: 757420736997.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-mlu_hello_agent
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: mlu_hello_agent-BxgH6d83xL
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:757420736997:runtime/mlu_hello_agent-BxgH6d83xL
+      agent_session_id: e076798a-7a3a-4dce-a651-032273cea8c1
+    codebuild:
+      project_name: bedrock-agentcore-mlu_hello_agent-builder
+      execution_role: arn:aws:iam::757420736997:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-633268ee6c
+      source_bucket: bedrock-agentcore-codebuild-sources-757420736997-us-west-2
+    memory:
+      mode: NO_MEMORY
+      memory_id: null
+      memory_arn: null
+      memory_name: null
+      event_expiry_days: 30
+      first_invoke_memory_check_done: false
+      was_created_by_toolkit: false
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false

@@ -8,7 +8,7 @@ from typing import Dict, Any
 from requests.exceptions import RequestException
 
 from strands import Agent, tool
-from langchain_aws import ChatBedrockConverse
+from strands.models import BedrockModel
 
 # Interactive widgets (we'll use these later)
 import ipywidgets as widgets
@@ -23,10 +23,11 @@ class NoToolsWithLLM:
     def __init__(self, model_id= "amazon.nova-pro-v1:0"):
         # Create a Bedrock Runtime client
         self.bedrock_runtime = boto3.client("bedrock-runtime", region_name=AWS_REGION)
-        self.bedrock_llm = ChatBedrockConverse(
-            model=model_id,
+        # Plain Bedrock model through Strands: no tools are ever attached to it
+        self.bedrock_llm = BedrockModel(
+            model_id=model_id,
+            region_name=AWS_REGION,
             temperature=0,
-            max_tokens=None,
         )
         self.model_id = model_id
         
@@ -37,9 +38,11 @@ class NoToolsWithLLM:
         """Process a single query with the LLM and return the response"""
         print(f"🔍 Plain LLM processing: '{query}'")
         
-        # For single queries, we'll use the invoke method directly
-        response = self.bedrock_llm.invoke(query)
-        return response.content
+        # One stateless prompt -> response call: a fresh Strands Agent with NO tools,
+        # so the model can only answer from what it already knows.
+        llm = Agent(model=self.bedrock_llm, tools=[], callback_handler=None)
+        response = llm(query)
+        return str(response).strip()
     
     def _send_conversation_to_bedrock(self, conversation):
         """Send conversation to Bedrock using Converse API"""

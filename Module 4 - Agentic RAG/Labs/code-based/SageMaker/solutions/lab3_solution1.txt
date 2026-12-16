@@ -4,7 +4,7 @@
 # ============================================================
 
 # Query on visual features which may not be listed in the description
-query = 'How many blue shoes do you have in the database?' 
+query = 'How many sparkling and colorful shoes do you have in the database?' 
 
 print("="*50)
 response = search_agent(query)
